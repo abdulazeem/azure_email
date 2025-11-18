@@ -70,13 +70,33 @@ Your Azure Managed Domain is now active and ready to send emails using the defau
 
 ## **Next Steps**
 
-* Run your Python function or application using the required ACS credentials.
-* Retrieve the **Connection String** from your **Azure Communication Service resource**:
+* Run your Python function or application using the required ACS connection string.
+
+* Retrieve the **Connection String** from your **Azure Communication Service**:
   **Azure Communication Service → Settings → Keys**
-* Use the Azure-managed sender address when sending emails:
+
+* To get the Azure-managed subdomain:
+
+  1. Open your **Azure Communication Service** resource in the Azure Portal.
+
+  2. In the left menu, scroll to the **Email** section and select **Domains**.
+
+  3. Click on the domain that was automatically provisioned (for example: `AzureManagedDomain`).
+
+  4. On the domain page, select **JSON View** from the top-right area.
+
+  5. In the JSON properties, locate the key:
+
+     ```json
+     "mailFromSenderDomain": "1234.azurecomm.net"
+     ```
+
+  6. Copy this value — it is your Azure-managed email subdomain.
+
+* Use this domain in your sender address:
 
   ```
-  donotreply@<your-azure-managed-subdomain>
+  donotreply@<mailFromSenderDomain>
   ```
 
 ---
