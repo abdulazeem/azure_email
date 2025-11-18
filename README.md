@@ -1,28 +1,32 @@
-Below is a clean, professional, publication-ready **README.md** you can use directly for documentation or GitHub.
-
----
 
 # **Azure Communication Services – Azure Managed Domain Setup Guide**
 
-This guide walks you through the process of provisioning an **Azure Managed Domain** for Azure Communication Services (ACS) Email. It also compares Azure-managed domains with custom domains and highlights important authentication and service limit considerations.
+---
+
+## **Step 1 — Create Azure Communication Service (ACS) Resource**
+
+1. Sign in to the Azure Portal.
+2. Create a new **Azure Communication Service** resource.
+3. Choose the subscription, resource group, region, and instance name.
+4. Deploy the resource.
+
+This ACS resource will provide the **connection string** needed for sending emails later.
 
 ---
 
-## **Prerequisites**
+## **Step 2 — Create Email Communication Resource**
 
-Before you begin, ensure you have the following:
-
-* **An Azure account with an active subscription**
-  If you don’t have one, you can create it for free.
-
-* **An Azure Communication Services Email resource**
-  Follow this guide if needed: **Get started with Creating Email Communication Resource**
+1. In the Azure Portal, create a new resource:
+   **Email Communication Service**
+2. Select the same subscription and resource group as your ACS resource.
+3. Choose a region and create the resource.
+4. Once deployed, open the resource to proceed with domain provisioning.
 
 ---
 
-## **Provision an Azure Managed Domain**
+## **Step 3 — Provision an Azure Managed Domain**
 
-Follow the steps below to create and link an Azure Managed Domain to your ACS Email resource.
+You can add the free Azure-managed subdomain using one of the following methods.
 
 ---
 
@@ -30,11 +34,11 @@ Follow the steps below to create and link an Azure Managed Domain to your ACS Em
 
 1. Open the **Overview** page of your Email Communication Service resource.
 
-2. Under **Add a free Azure subdomain**, select the **1-click add** button.
+2. Under **Add a free Azure subdomain**, click the **1-click add** button.
 
    ![img.png](img.png)
 
-3. Continue to Step 3 in Option 2 below.
+3. Continue to Step 3 in the manual provisioning section.
 
 ---
 
@@ -44,75 +48,35 @@ Follow the steps below to create and link an Azure Managed Domain to your ACS Em
 
    ![img\_1.png](img_1.png)
 
-2. Click **Add domain** on the top menu bar.
+2. Click **Add domain** on the upper navigation bar.
 
-3. In the dropdown, select **Azure domain**.
+3. Select **Azure domain** from the dropdown.
 
 4. Wait for the deployment to complete.
 
    ![img\_2.png](img_2.png)
 
-5. After provisioning, you’ll see your new domain in the domain list.
+5. When deployment finishes, your domain will appear in the domain list.
 
    ![img\_3.png](img_3.png)
 
-6. Select the domain name to open its detailed overview page.
+6. Click the domain name to open its overview page.
 
    ![img\_4.png](img_4.png)
 
-Your Azure Managed Domain is now provisioned and ready to use for sending emails.
-
----
-
-## **Azure Managed Domains vs. Custom Domains**
-
-Use the table below to decide which domain type best fits your requirements:
-
-| **Azure Managed Domains**                                      | **Custom Domains**                             |
-| -------------------------------------------------------------- | ---------------------------------------------- |
-| **Pros**                                                       | **Pros**                                       |
-| - Quick & easy setup                                           | - Emails are sent from your own branded domain |
-| - No DNS verification required                                 |                                                |
-| **Cons**                                                       | **Cons**                                       |
-| - Domain name cannot be personalized                           | - Requires DNS/record verification             |
-| - Sender usernames cannot be changed (always `donotreply@...`) | - Slightly longer setup process                |
-| - Lower sending volume limits                                  |                                                |
-| - Engagement tracking not supported                            |                                                |
-
----
-
-## **Service Limits**
-
-Both Azure Managed Domains and Custom Domains are subject to ACS Email service limits, including:
-
-* Sending rates
-* Message size limits
-* Failure thresholds
-
-For detailed limits, refer to:
-**Service limits for Azure Communication Services → Email**
-
----
-
-## **Sender Authentication for Azure Managed Domains**
-
-Azure Communication Services automatically configures all required email authentication protocols (SPF, DKIM, DMARC).
-No DNS setup or additional verification is needed for Azure Managed Domains.
-
----
-Here is a cleaner, professional, and properly formatted version:
+Your Azure Managed Domain is now active and ready to send emails using the default sender address format.
 
 ---
 
 ## **Next Steps**
 
-* Run your Python function using the required ACS Email credentials.
-* Retrieve the **Connection String** from your Email Communication Service resource:
-  **Resource Group → Email Communication Service → Settings → Keys**
-* For the sender address, use the Azure-managed domain format:
+* Run your Python function or application using the required ACS credentials.
+* Retrieve the **Connection String** from your **Azure Communication Service resource**:
+  **Azure Communication Service → Settings → Keys**
+* Use the Azure-managed sender address when sending emails:
 
   ```
   donotreply@<your-azure-managed-subdomain>
   ```
 
-
+---
